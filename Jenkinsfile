@@ -18,16 +18,21 @@ pipeline {
     }
 
     post {
-        success {
-            echo 'Docker image built successfully!'
-        }
-
-        failure {
-            emailext(
-                subject: "BUILD FAILED: ${JOB_NAME}",
-                body: "Build number: ${BUILD_NUMBER}\nCheck Jenkins console output.",
-                to: 'aryaaws05@gmail.com'
-            )
-        }
+    success {
+        emailext(
+            subject: "BUILD SUCCESS: ${JOB_NAME}",
+            body: "Build number: ${BUILD_NUMBER}\nDocker image built successfully!",
+            to: 'aryaaws05@gmail.com'
+        )
     }
+
+    failure {
+        emailext(
+            subject: "BUILD FAILED: ${JOB_NAME}",
+            body: "Build number: ${BUILD_NUMBER}\nCheck Jenkins console output.",
+            to: 'aryaaws05@gmail.com'
+        )
+    }
+}
+
 }
