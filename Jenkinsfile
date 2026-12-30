@@ -6,7 +6,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/aryaanilkumar05 '
+                    url: 'https://github.com/aryaanilkumar05/jenkins-ci-pipeline.git'
             }
         }
 
@@ -31,4 +31,3 @@ pipeline {
         }
     }
 }
-https://github.com/aryaanilkumar05
