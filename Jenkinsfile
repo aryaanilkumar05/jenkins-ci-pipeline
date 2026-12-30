@@ -12,7 +12,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t jenkins-ci-app:latest .'
+                sh 'exit 1'
             }
         }
     }
